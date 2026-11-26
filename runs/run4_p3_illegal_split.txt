@@ -26,7 +26,7 @@ Step 4. Decompositions w = xyz with |y| > 0 and |xy| <= p
     x = 00     y = 0      z = 111
 
 Step 5. What y can contain
-  Over all 6 splits, y is always: only 0s
+  Is y a block of 0s in all 6 splits? true
   Reason: |xy| <= p and the first p symbols of w are all 0s, so y = 0^k with 1 <= k <= p.
 
 Step 6. Pumping value

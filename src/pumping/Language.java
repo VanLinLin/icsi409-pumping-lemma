@@ -1,17 +1,9 @@
 package pumping;
 
-/**
- * Role 1 - Language and Membership Module.
+/* Role 1 - Language and membership.
  *
- * The language studied in this project is
- *
- *     L = { 0^n 1^n | n >= 0 }
- *
- * i.e. some number of 0s followed by the SAME number of 1s.
- * A string belongs to L exactly when two properties hold:
- *
- *     (P1) order : every 0 comes before every 1  (the string looks like 0...01...1)
- *     (P2) count : the number of 0s equals the number of 1s
+ * L = { 0^n 1^n | n >= 0 }: some 0s followed by the same number of 1s.
+ * A string is in L when (P1) every 0 comes before every 1, and (P2) #0 = #1.
  */
 public final class Language {
 
@@ -23,7 +15,7 @@ public final class Language {
     private Language() {
     }
 
-    /** Result of checking one string, with the reason spelled out. */
+    /** The verdict for one string, plus the reason. */
     public record MembershipReport(String string, int zeros, int ones,
                                    boolean onlyAlphabet, boolean ordered, boolean balanced) {
 
@@ -45,7 +37,7 @@ public final class Language {
         }
     }
 
-    /** Check membership of s in L and record which property holds or fails. */
+    /** Check s against P1 and P2. */
     public static MembershipReport check(String s) {
         boolean onlyAlphabet = true;
         for (char c : s.toCharArray()) {
@@ -64,7 +56,7 @@ public final class Language {
         return check(s).member();
     }
 
-    /** The unique string of L with n zeros: 0^n 1^n. */
+    /** 0^n 1^n. */
     public static String make(int n) {
         if (n < 0) {
             throw new IllegalArgumentException("n must be >= 0");
@@ -72,7 +64,7 @@ public final class Language {
         return "0".repeat(n) + "1".repeat(n);
     }
 
-    /** Compact form for printing, e.g. "000111" -> "0^3 1^3" (runs of equal symbols). */
+    /** "000111" -> "0^3 1^3". */
     public static String shortForm(String s) {
         if (s.isEmpty()) {
             return "eps";

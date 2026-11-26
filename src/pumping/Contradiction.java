@@ -6,12 +6,10 @@ import java.util.List;
 import pumping.Decomposition.Split;
 import pumping.Language.MembershipReport;
 
-/**
- * Role 4 - Contradiction, Integration and Validation.
+/* Role 4 - Contradiction and validation.
  *
- * For every legal split, check that the pumped string falls outside L and say why.
- * If ALL legal splits fail to pump, the Pumping Lemma's promise is broken, which
- * contradicts the assumption that L is regular.
+ * Pump every legal split and ask Language whether the result is still in L.
+ * If none of them survive, the lemma's promise is broken and the assumption fails.
  */
 public final class Contradiction {
 
@@ -30,7 +28,7 @@ public final class Contradiction {
         return new CaseResult(split, j, pumped, Language.check(pumped));
     }
 
-    /** Pump every legal split; the proof succeeds only if every one violates L. */
+    /** Pump every legal split. The proof works only if all of them leave L. */
     public static List<CaseResult> validateAll(String w, int p, int j) {
         List<CaseResult> results = new ArrayList<>();
         for (Split s : Decomposition.allSplits(w, p)) {

@@ -1,22 +1,17 @@
 package pumping;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.util.TreeSet;
 
 import pumping.Contradiction.CaseResult;
 import pumping.Decomposition.Split;
 
-/**
- * Integration: walk through the full Pumping Lemma proof, step by step.
+/* Integration: print the nine steps of the proof in order.
  *
- * Usage:
- *     java -cp out pumping.Main                     # asks for p (j = 2)
- *     java -cp out pumping.Main --p 4               # non-interactive, j = 2
- *     java -cp out pumping.Main --p 3 --j 0         # pump down instead of up
- *     java -cp out pumping.Main --p 5 --x 1 --y 2   # also highlight one specific split
- *     java -cp out pumping.Main --p 6 --show-all    # print every split
+ *     java -cp out pumping.Main                     asks for p, uses j = 2
+ *     java -cp out pumping.Main --p 4               p = 4, pump up
+ *     java -cp out pumping.Main --p 4 --j 0         pump down
+ *     java -cp out pumping.Main --p 6 --x 2 --y 3   also look at one specific split
  */
 public final class Main {
 
@@ -30,7 +25,7 @@ public final class Main {
         System.out.println("Step " + n + ". " + title);
     }
 
-    static boolean run(int p, int j, Integer xLen, Integer yLen, boolean showAll) {
+    static boolean run(int p, int j, Integer xLen, Integer yLen) {
         System.out.println(RULE);
         System.out.println("Pumping Lemma proof assistant   language: " + Language.NAME);
         System.out.println("Membership property: " + Language.PROPERTY);
@@ -56,23 +51,19 @@ public final class Main {
         System.out.println("  The lemma does not tell us the split, so we must handle all of them.");
         System.out.println("  Number of legal splits: " + splits.size()
                 + "  (= p(p+1)/2 = " + Decomposition.countSplits(p) + ")");
-        if (showAll || p <= 4) {
-            for (Split sp : splits) {
-                System.out.printf("    x = %-6s y = %-6s z = %s%n",
-                        sp.x().isEmpty() ? "eps" : sp.x(), sp.y(), sp.z());
-            }
-        } else {
-            System.out.println("    (list omitted for p > 4; use --show-all to print every split)");
+        for (Split sp : splits) {
+            System.out.printf("    x = %-6s y = %-6s z = %s%n",
+                    sp.x().isEmpty() ? "eps" : sp.x(), sp.y(), sp.z());
         }
 
         step(5, "What y can contain");
-        TreeSet<String> kinds = new TreeSet<>();
+        boolean allZeros = true;
         for (Split sp : splits) {
-            String desc = sp.yContents();
-            kinds.add(desc.substring(desc.indexOf('(') + 1, desc.length() - 1));
+            if (!sp.yContents().contains("only 0s")) {
+                allZeros = false;
+            }
         }
-        System.out.println("  Over all " + splits.size() + " splits, y is always: "
-                + String.join(", ", kinds));
+        System.out.println("  Is y a block of 0s in all " + splits.size() + " splits? " + allZeros);
         System.out.println("  Reason: |xy| <= p and the first p symbols of w are all 0s, "
                 + "so y = 0^k with 1 <= k <= p.");
 
@@ -102,26 +93,19 @@ public final class Main {
 
         step(8, "Why the pumped string is not in L");
         List<CaseResult> results = Contradiction.validateAll(s.w(), p, j);
-        List<CaseResult> shown = (showAll || p <= 4) ? results : new ArrayList<>(results.subList(0, 3));
-        for (CaseResult c : shown) {
+        int violated = 0;
+        for (CaseResult c : results) {
             Split sp = c.split();
             System.out.printf("  x=%s, y=%s: x y^%d z = %-10s in L? %s  -> %s%n",
                     sp.x().isEmpty() ? "eps" : sp.x(), sp.y(), j,
                     Language.shortForm(c.pumped()), c.report().member(), c.report().reason());
-        }
-        if (shown.size() < results.size()) {
-            System.out.println("  ... " + (results.size() - shown.size())
-                    + " more splits checked, same outcome");
-        }
-        System.out.println("  Example: " + Contradiction.explain(results.get(0), p));
-        System.out.println("  General argument: y = 0^k (k >= 1), so x y^j z has p + (j-1)k zeros "
-                + "but p ones; for j != 1 these differ, so x y^j z is not in L.");
-        int violated = 0;
-        for (CaseResult c : results) {
             if (c.violates()) {
                 violated++;
             }
         }
+        System.out.println("  Example: " + Contradiction.explain(results.get(0), p));
+        System.out.println("  General argument: y = 0^k (k >= 1), so x y^j z has p + (j-1)k zeros "
+                + "but p ones; for j != 1 these differ, so x y^j z is not in L.");
         System.out.println("  Validation: " + violated + " / " + results.size()
                 + " legal splits leave L.");
 
@@ -132,69 +116,29 @@ public final class Main {
         return ok;
     }
 
-    private static void usage(String message) {
-        System.err.println("error: " + message);
-        System.err.println("usage: java -cp out pumping.Main [--p P] [--j J] [--x I] [--y K] [--show-all]");
-        System.exit(2);
-    }
-
     public static void main(String[] args) {
         Integer p = null;
         Integer j = null;
         Integer xLen = null;
         Integer yLen = null;
-        boolean showAll = false;
 
-        for (int i = 0; i < args.length; i++) {
-            String a = args[i];
-            switch (a) {
-                case "--show-all" -> showAll = true;
-                case "--p", "--j", "--x", "--y" -> {
-                    if (i + 1 >= args.length) {
-                        usage(a + " needs a value");
-                    }
-                    int v;
-                    try {
-                        v = Integer.parseInt(args[++i]);
-                    } catch (NumberFormatException e) {
-                        usage(a + " needs an integer, got '" + args[i] + "'");
-                        return;
-                    }
-                    switch (a) {
-                        case "--p" -> p = v;
-                        case "--j" -> j = v;
-                        case "--x" -> xLen = v;
-                        case "--y" -> yLen = v;
-                        default -> { }
-                    }
-                }
-                case "-h", "--help" -> {
-                    System.out.println("usage: java -cp out pumping.Main [--p P] [--j J] "
-                            + "[--x I] [--y K] [--show-all]");
-                    return;
-                }
-                default -> usage("unknown option '" + a + "'");
+        for (int i = 0; i + 1 < args.length; i++) {
+            if (args[i].equals("--p")) {
+                p = Integer.parseInt(args[i + 1]);
+            } else if (args[i].equals("--j")) {
+                j = Integer.parseInt(args[i + 1]);
+            } else if (args[i].equals("--x")) {
+                xLen = Integer.parseInt(args[i + 1]);
+            } else if (args[i].equals("--y")) {
+                yLen = Integer.parseInt(args[i + 1]);
             }
         }
 
         if (p == null) {
+            Scanner in = new Scanner(System.in);
             System.out.print("Enter pumping length p (>= 1): ");
-            try (Scanner in = new Scanner(System.in)) {
-                p = Integer.parseInt(in.nextLine().trim());
-            } catch (RuntimeException e) {
-                usage("p must be an integer");
-                return;
-            }
+            p = Integer.parseInt(in.nextLine().trim());
         }
-        if (p < 1) {
-            usage("p must be >= 1");
-        }
-        int jValue = 2;
-        try {
-            jValue = Decomposition.chooseJ(j);
-        } catch (IllegalArgumentException e) {
-            usage(e.getMessage());
-        }
-        run(p, jValue, xLen, yLen, showAll);
+        run(p, Decomposition.chooseJ(j), xLen, yLen);
     }
 }

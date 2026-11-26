@@ -18,10 +18,30 @@ Step 3. Witness string
 Step 4. Decompositions w = xyz with |y| > 0 and |xy| <= p
   The lemma does not tell us the split, so we must handle all of them.
   Number of legal splits: 21  (= p(p+1)/2 = 21)
-    (list omitted for p > 4; use --show-all to print every split)
+    x = eps    y = 0      z = 00000111111
+    x = eps    y = 00     z = 0000111111
+    x = eps    y = 000    z = 000111111
+    x = eps    y = 0000   z = 00111111
+    x = eps    y = 00000  z = 0111111
+    x = eps    y = 000000 z = 111111
+    x = 0      y = 0      z = 0000111111
+    x = 0      y = 00     z = 000111111
+    x = 0      y = 000    z = 00111111
+    x = 0      y = 0000   z = 0111111
+    x = 0      y = 00000  z = 111111
+    x = 00     y = 0      z = 000111111
+    x = 00     y = 00     z = 00111111
+    x = 00     y = 000    z = 0111111
+    x = 00     y = 0000   z = 111111
+    x = 000    y = 0      z = 00111111
+    x = 000    y = 00     z = 0111111
+    x = 000    y = 000    z = 111111
+    x = 0000   y = 0      z = 0111111
+    x = 0000   y = 00     z = 111111
+    x = 00000  y = 0      z = 111111
 
 Step 5. What y can contain
-  Over all 21 splits, y is always: only 0s
+  Is y a block of 0s in all 21 splits? true
   Reason: |xy| <= p and the first p symbols of w are all 0s, so y = 0^k with 1 <= k <= p.
 
 Step 6. Pumping value
@@ -37,7 +57,24 @@ Step 8. Why the pumped string is not in L
   x=eps, y=0: x y^2 z = 0^7 1^6    in L? false  -> #0 = 7 but #1 = 6, so the counts differ (P2 fails)
   x=eps, y=00: x y^2 z = 0^8 1^6    in L? false  -> #0 = 8 but #1 = 6, so the counts differ (P2 fails)
   x=eps, y=000: x y^2 z = 0^9 1^6    in L? false  -> #0 = 9 but #1 = 6, so the counts differ (P2 fails)
-  ... 18 more splits checked, same outcome
+  x=eps, y=0000: x y^2 z = 0^10 1^6   in L? false  -> #0 = 10 but #1 = 6, so the counts differ (P2 fails)
+  x=eps, y=00000: x y^2 z = 0^11 1^6   in L? false  -> #0 = 11 but #1 = 6, so the counts differ (P2 fails)
+  x=eps, y=000000: x y^2 z = 0^12 1^6   in L? false  -> #0 = 12 but #1 = 6, so the counts differ (P2 fails)
+  x=0, y=0: x y^2 z = 0^7 1^6    in L? false  -> #0 = 7 but #1 = 6, so the counts differ (P2 fails)
+  x=0, y=00: x y^2 z = 0^8 1^6    in L? false  -> #0 = 8 but #1 = 6, so the counts differ (P2 fails)
+  x=0, y=000: x y^2 z = 0^9 1^6    in L? false  -> #0 = 9 but #1 = 6, so the counts differ (P2 fails)
+  x=0, y=0000: x y^2 z = 0^10 1^6   in L? false  -> #0 = 10 but #1 = 6, so the counts differ (P2 fails)
+  x=0, y=00000: x y^2 z = 0^11 1^6   in L? false  -> #0 = 11 but #1 = 6, so the counts differ (P2 fails)
+  x=00, y=0: x y^2 z = 0^7 1^6    in L? false  -> #0 = 7 but #1 = 6, so the counts differ (P2 fails)
+  x=00, y=00: x y^2 z = 0^8 1^6    in L? false  -> #0 = 8 but #1 = 6, so the counts differ (P2 fails)
+  x=00, y=000: x y^2 z = 0^9 1^6    in L? false  -> #0 = 9 but #1 = 6, so the counts differ (P2 fails)
+  x=00, y=0000: x y^2 z = 0^10 1^6   in L? false  -> #0 = 10 but #1 = 6, so the counts differ (P2 fails)
+  x=000, y=0: x y^2 z = 0^7 1^6    in L? false  -> #0 = 7 but #1 = 6, so the counts differ (P2 fails)
+  x=000, y=00: x y^2 z = 0^8 1^6    in L? false  -> #0 = 8 but #1 = 6, so the counts differ (P2 fails)
+  x=000, y=000: x y^2 z = 0^9 1^6    in L? false  -> #0 = 9 but #1 = 6, so the counts differ (P2 fails)
+  x=0000, y=0: x y^2 z = 0^7 1^6    in L? false  -> #0 = 7 but #1 = 6, so the counts differ (P2 fails)
+  x=0000, y=00: x y^2 z = 0^8 1^6    in L? false  -> #0 = 8 but #1 = 6, so the counts differ (P2 fails)
+  x=00000, y=0: x y^2 z = 0^7 1^6    in L? false  -> #0 = 7 but #1 = 6, so the counts differ (P2 fails)
   Example: y is k = 1 zero(s), so pumping with j = 2 leaves #0 = p + (j-1)k = 6 + (2-1)*1 = 7 while #1 stays 6. More 0s than 1s, so the pumped string is not in L.
   General argument: y = 0^k (k >= 1), so x y^j z has p + (j-1)k zeros but p ones; for j != 1 these differ, so x y^j z is not in L.
   Validation: 21 / 21 legal splits leave L.

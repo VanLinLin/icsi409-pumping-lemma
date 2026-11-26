@@ -1,19 +1,10 @@
 package pumping;
 
-/**
- * Role 2 - Pumping Setup and Witness Selection.
+/* Role 2 - Pumping setup and witness selection.
  *
- * Proof by contradiction: assume L is regular. Then the Pumping Lemma gives a
- * pumping length p >= 1 such that EVERY w in L with |w| >= p can be split as
- * w = xyz with |y| > 0, |xy| <= p, and xy^j z in L for all j >= 0.
- *
- * We are free to pick ONE witness w (that is our move in the proof).
- * We pick w = 0^p 1^p because:
- *   - it is in L (p zeros, then p ones);
- *   - |w| = 2p >= p;
- *   - its first p symbols are all 0, and |xy| <= p forces x and y to live inside
- *     that block -- so y can only contain 0s. This is what makes the proof work
- *     for EVERY legal split, not just one.
+ * Assume L is regular, so the Pumping Lemma gives some p >= 1. We get to pick the
+ * witness, and we pick w = 0^p 1^p: its first p symbols are all 0s, and |xy| <= p
+ * keeps x and y inside that block, so y is always a block of 0s.
  */
 public final class Setup {
 
@@ -29,7 +20,7 @@ public final class Setup {
     private Setup() {
     }
 
-    /** The witness and the two obligations we must discharge for it. */
+    /** The witness, with the two things we must check about it. */
     public record Witness(int p, String w) {
 
         public boolean inLanguage() {

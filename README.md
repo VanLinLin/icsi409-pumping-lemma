@@ -26,7 +26,6 @@ java -cp out pumping.Main                      # asks for p interactively, j = 2
 java -cp out pumping.Main --p 4                # p = 4, j = 2
 java -cp out pumping.Main --p 4 --j 0          # pump down (j = 0) instead of up
 java -cp out pumping.Main --p 6 --x 2 --y 3    # also highlight the split |x| = 2, |y| = 3
-java -cp out pumping.Main --p 6 --show-all     # print every split even when p > 4
 ```
 
 | Option | Meaning |
@@ -34,7 +33,8 @@ java -cp out pumping.Main --p 6 --show-all     # print every split even when p >
 | `--p` | pumping length, integer ≥ 1 (prompted if omitted) |
 | `--j` | pumping value, default 2; `j = 1` is rejected because it returns w unchanged |
 | `--x`, `--y` | lengths of one specific split to highlight; an illegal split is reported as illegal |
-| `--show-all` | list all p(p+1)/2 splits in Steps 4 and 8 |
+
+All p(p+1)/2 legal splits are always listed and checked.
 
 ## Tests
 
@@ -42,10 +42,9 @@ java -cp out pumping.Main --p 6 --show-all     # print every split even when p >
 java -cp out pumping.PumpingTests
 ```
 
-12 test methods (2048 assertions, all passing): membership (members, non-members, reasons),
-witness for p = 1..7, split enumeration and legality, pumping, j validation, and a check that
-every legal split leaves L for p = 1..9 and j ∈ {0, 2, 3}. The suite needs no test framework;
-it prints a summary and exits with status 0 on success, 1 on failure.
+8 tests (402 checks, all passing): membership, failure reasons, witness for p = 1..5, split
+enumeration and legality, pumping and the choice of j, a check that every legal split leaves L
+for p = 1..5 and j ∈ {0, 2}, and a check that j = 1 never does. No test framework is needed.
 
 ## Sample runs (`runs/`)
 
@@ -53,7 +52,7 @@ it prints a summary and exits with status 0 on success, 1 on failure.
 |---|---|---|
 | `run1_p3_j2.txt` | `--p 3` | all 6 splits listed and pumped up |
 | `run2_p4_j0.txt` | `--p 4 --j 0` | pumping down: fewer 0s than 1s |
-| `run3_p6_j2_split.txt` | `--p 6 --x 2 --y 3` | larger p (21 splits) plus one highlighted split |
+| `run3_p6_j2_split.txt` | `--p 6 --x 2 --y 3` | larger p (all 21 splits) plus one highlighted split |
 | `run4_p3_illegal_split.txt` | `--p 3 --x 2 --y 2` | a split with \|xy\| > p is rejected as illegal |
 
 ## Code layout (one class per project role)

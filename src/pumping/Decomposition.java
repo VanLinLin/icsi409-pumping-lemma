@@ -3,19 +3,14 @@ package pumping;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Role 3 - Decomposition and Pumping Analysis.
+/* Role 3 - Decomposition and pumping.
  *
- * The Pumping Lemma only promises that SOME split w = xyz exists; we do not get
- * to choose it. So the proof must defeat EVERY split that satisfies
+ * The lemma picks the split, not us, so we have to beat every split with
+ * |y| > 0 and |xy| <= p. For w = 0^p 1^p, with |x| = i and |y| = k:
  *
- *     |y| > 0   and   |xy| <= p.
+ *     x = 0^i,  y = 0^k,  z = 0^(p-i-k) 1^p     (i >= 0, k >= 1, i + k <= p)
  *
- * For w = 0^p 1^p we enumerate all such splits. Writing |x| = i and |y| = k:
- *
- *     x = 0^i,  y = 0^k,  z = 0^(p-i-k) 1^p      with i >= 0, k >= 1, i + k <= p.
- *
- * Pumping with j gives  x y^j z = 0^(p + (j-1)k) 1^p.
+ * and pumping gives x y^j z = 0^(p + (j-1)k) 1^p.
  */
 public final class Decomposition {
 
@@ -38,7 +33,7 @@ public final class Decomposition {
             return x + y.repeat(j) + z;
         }
 
-        /** Describe what y can contain. */
+        /** What y is made of. */
         public String yContents() {
             boolean hasZero = y.indexOf('0') >= 0;
             boolean hasOne = y.indexOf('1') >= 0;
@@ -66,23 +61,17 @@ public final class Decomposition {
         return splits;
     }
 
-    /** Build the split with |x| = i and |y| = k (user-chosen case). */
+    /** The split with |x| = i and |y| = k, so the user can ask about one case. */
     public static Split splitFromLengths(String w, int i, int k) {
-        int xEnd = Math.min(i, w.length());
-        int yEnd = Math.min(i + k, w.length());
-        return new Split(w.substring(0, xEnd), w.substring(xEnd, yEnd), w.substring(yEnd));
+        return new Split(w.substring(0, i), w.substring(i, i + k), w.substring(i + k));
     }
 
-    /** Number of legal splits of 0^p 1^p: sum over i of (p - i) = p(p+1)/2. */
+    /** p + (p-1) + ... + 1 = p(p+1)/2. */
     public static int countSplits(int p) {
         return p * (p + 1) / 2;
     }
 
-    /**
-     * Pumping value. j = 2 pumps up (adds 0s); j = 0 pumps down (removes 0s).
-     * Both work for this language because y is a non-empty block of 0s; any j != 1
-     * changes #0 while #1 stays p.
-     */
+    /** j = 2 adds 0s, j = 0 removes them. Any j != 1 works, because y is a block of 0s. */
     public static int chooseJ(Integer requested) {
         if (requested == null) {
             return 2;
