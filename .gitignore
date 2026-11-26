@@ -1,0 +1,9 @@
+# compiled classes
+out/
+*.class
+
+# instructor's assignment handout (not ours to redistribute)
+Team-Project.pdf
+
+# internal working notes
+HANDOFF.md

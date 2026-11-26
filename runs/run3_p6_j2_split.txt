@@ -1,0 +1,47 @@
+------------------------------------------------------------------------
+Pumping Lemma proof assistant   language: L = { 0^n 1^n | n >= 0 }
+Membership property: a string is in L exactly when (P1) all 0s come before all 1s and (P2) #0 = #1
+------------------------------------------------------------------------
+
+Step 1. Assumption
+  Assume, for contradiction, that L is regular. Then the Pumping Lemma for regular languages applies to L.
+
+Step 2. Pumping length
+  Let p = 6 be the pumping length given by the lemma.
+
+Step 3. Witness string
+  w = 0^p 1^p = 0^6 1^6 = 000000111111
+  w in L?   true  (0s before 1s and #0 = #1 = 6)
+  |w| >= p? true  (|w| = 12, p = 6)
+  Why this w: w = 0^p 1^p is chosen so that its first p symbols are all 0s. Since every legal split has |xy| <= p, both x and y lie inside that 0-block, so y = 0^k with k >= 1 no matter how the split is made.
+
+Step 4. Decompositions w = xyz with |y| > 0 and |xy| <= p
+  The lemma does not tell us the split, so we must handle all of them.
+  Number of legal splits: 21  (= p(p+1)/2 = 21)
+    (list omitted for p > 4; use --show-all to print every split)
+
+Step 5. What y can contain
+  Over all 21 splits, y is always: only 0s
+  Reason: |xy| <= p and the first p symbols of w are all 0s, so y = 0^k with 1 <= k <= p.
+
+Step 6. Pumping value
+  Choose j = 2  (pump up: add copies of y)
+
+Step 7. Pumped string
+  General form: x y^j z = 0^(p + (j-1)k) 1^p   where k = |y| >= 1
+  Highlighted split: x = 00, y = 000, z = 0111111
+  x y^2 z = 000000000111111  = 0^9 1^6
+  -> in L? false: y is k = 3 zero(s), so pumping with j = 2 leaves #0 = p + (j-1)k = 6 + (2-1)*3 = 9 while #1 stays 6. More 0s than 1s, so the pumped string is not in L.
+
+Step 8. Why the pumped string is not in L
+  x=eps, y=0: x y^2 z = 0^7 1^6    in L? false  -> #0 = 7 but #1 = 6, so the counts differ (P2 fails)
+  x=eps, y=00: x y^2 z = 0^8 1^6    in L? false  -> #0 = 8 but #1 = 6, so the counts differ (P2 fails)
+  x=eps, y=000: x y^2 z = 0^9 1^6    in L? false  -> #0 = 9 but #1 = 6, so the counts differ (P2 fails)
+  ... 18 more splits checked, same outcome
+  Example: y is k = 1 zero(s), so pumping with j = 2 leaves #0 = p + (j-1)k = 6 + (2-1)*1 = 7 while #1 stays 6. More 0s than 1s, so the pumped string is not in L.
+  General argument: y = 0^k (k >= 1), so x y^j z has p + (j-1)k zeros but p ones; for j != 1 these differ, so x y^j z is not in L.
+  Validation: 21 / 21 legal splits leave L.
+
+Step 9. Contradiction and conclusion
+  Every legal split fails to pump, contradicting the Pumping Lemma. Therefore the assumption is false: L = { 0^n 1^n | n >= 0 } is NOT regular.
+------------------------------------------------------------------------

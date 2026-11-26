@@ -1,0 +1,51 @@
+------------------------------------------------------------------------
+Pumping Lemma proof assistant   language: L = { 0^n 1^n | n >= 0 }
+Membership property: a string is in L exactly when (P1) all 0s come before all 1s and (P2) #0 = #1
+------------------------------------------------------------------------
+
+Step 1. Assumption
+  Assume, for contradiction, that L is regular. Then the Pumping Lemma for regular languages applies to L.
+
+Step 2. Pumping length
+  Let p = 3 be the pumping length given by the lemma.
+
+Step 3. Witness string
+  w = 0^p 1^p = 0^3 1^3 = 000111
+  w in L?   true  (0s before 1s and #0 = #1 = 3)
+  |w| >= p? true  (|w| = 6, p = 3)
+  Why this w: w = 0^p 1^p is chosen so that its first p symbols are all 0s. Since every legal split has |xy| <= p, both x and y lie inside that 0-block, so y = 0^k with k >= 1 no matter how the split is made.
+
+Step 4. Decompositions w = xyz with |y| > 0 and |xy| <= p
+  The lemma does not tell us the split, so we must handle all of them.
+  Number of legal splits: 6  (= p(p+1)/2 = 6)
+    x = eps    y = 0      z = 00111
+    x = eps    y = 00     z = 0111
+    x = eps    y = 000    z = 111
+    x = 0      y = 0      z = 0111
+    x = 0      y = 00     z = 111
+    x = 00     y = 0      z = 111
+
+Step 5. What y can contain
+  Over all 6 splits, y is always: only 0s
+  Reason: |xy| <= p and the first p symbols of w are all 0s, so y = 0^k with 1 <= k <= p.
+
+Step 6. Pumping value
+  Choose j = 2  (pump up: add copies of y)
+
+Step 7. Pumped string
+  General form: x y^j z = 0^(p + (j-1)k) 1^p   where k = |y| >= 1
+
+Step 8. Why the pumped string is not in L
+  x=eps, y=0: x y^2 z = 0^4 1^3    in L? false  -> #0 = 4 but #1 = 3, so the counts differ (P2 fails)
+  x=eps, y=00: x y^2 z = 0^5 1^3    in L? false  -> #0 = 5 but #1 = 3, so the counts differ (P2 fails)
+  x=eps, y=000: x y^2 z = 0^6 1^3    in L? false  -> #0 = 6 but #1 = 3, so the counts differ (P2 fails)
+  x=0, y=0: x y^2 z = 0^4 1^3    in L? false  -> #0 = 4 but #1 = 3, so the counts differ (P2 fails)
+  x=0, y=00: x y^2 z = 0^5 1^3    in L? false  -> #0 = 5 but #1 = 3, so the counts differ (P2 fails)
+  x=00, y=0: x y^2 z = 0^4 1^3    in L? false  -> #0 = 4 but #1 = 3, so the counts differ (P2 fails)
+  Example: y is k = 1 zero(s), so pumping with j = 2 leaves #0 = p + (j-1)k = 3 + (2-1)*1 = 4 while #1 stays 3. More 0s than 1s, so the pumped string is not in L.
+  General argument: y = 0^k (k >= 1), so x y^j z has p + (j-1)k zeros but p ones; for j != 1 these differ, so x y^j z is not in L.
+  Validation: 6 / 6 legal splits leave L.
+
+Step 9. Contradiction and conclusion
+  Every legal split fails to pump, contradicting the Pumping Lemma. Therefore the assumption is false: L = { 0^n 1^n | n >= 0 } is NOT regular.
+------------------------------------------------------------------------
