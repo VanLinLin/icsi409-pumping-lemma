@@ -1,6 +1,7 @@
 package pumping;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 import pumping.Contradiction.CaseResult;
@@ -122,23 +123,31 @@ public final class Main {
         Integer xLen = null;
         Integer yLen = null;
 
-        for (int i = 0; i + 1 < args.length; i++) {
-            if (args[i].equals("--p")) {
-                p = Integer.parseInt(args[i + 1]);
-            } else if (args[i].equals("--j")) {
-                j = Integer.parseInt(args[i + 1]);
-            } else if (args[i].equals("--x")) {
-                xLen = Integer.parseInt(args[i + 1]);
-            } else if (args[i].equals("--y")) {
-                yLen = Integer.parseInt(args[i + 1]);
+        try {
+            for (int i = 0; i + 1 < args.length; i++) {
+                if (args[i].equals("--p")) {
+                    p = Integer.parseInt(args[i + 1]);
+                } else if (args[i].equals("--j")) {
+                    j = Integer.parseInt(args[i + 1]);
+                } else if (args[i].equals("--x")) {
+                    xLen = Integer.parseInt(args[i + 1]);
+                } else if (args[i].equals("--y")) {
+                    yLen = Integer.parseInt(args[i + 1]);
+                }
             }
-        }
 
-        if (p == null) {
-            Scanner in = new Scanner(System.in);
-            System.out.print("Enter pumping length p (>= 1): ");
-            p = Integer.parseInt(in.nextLine().trim());
+            if (p == null) {
+                Scanner in = new Scanner(System.in);
+                System.out.print("Enter pumping length p (>= 1): ");
+                p = Integer.parseInt(in.nextLine().trim());
+            }
+            run(p, Decomposition.chooseJ(j), xLen, yLen);
+        } catch (NumberFormatException e) {
+            System.out.println("Input error: p, j, --x and --y must be whole numbers.");
+        } catch (NoSuchElementException e) {
+            System.out.println("Input error: no pumping length given. Pass it instead, e.g. --p 4.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Input error: " + e.getMessage());
         }
-        run(p, Decomposition.chooseJ(j), xLen, yLen);
     }
 }
