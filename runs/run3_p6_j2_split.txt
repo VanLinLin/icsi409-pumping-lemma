@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------
 Pumping Lemma proof assistant   language: L = { 0^n 1^n | n >= 0 }
-Membership property: a string is in L exactly when (P1) all 0s come before all 1s and (P2) #0 = #1
+Membership property: a string is in L when all 0s come before all 1s and there are as many 0s as 1s
 ------------------------------------------------------------------------
 
 Step 1. Assumption
@@ -11,7 +11,7 @@ Step 2. Pumping length
 
 Step 3. Witness string
   w = 0^p 1^p = 0^6 1^6 = 000000111111
-  w in L?   true  (0s before 1s and #0 = #1 = 6)
+  w in L?   true  (0s before 1s and #0 = 6, #1 = 6, so #0 = #1)
   |w| >= p? true  (|w| = 12, p = 6)
   Why this w: w = 0^p 1^p is chosen so that its first p symbols are all 0s. Since every legal split has |xy| <= p, both x and y lie inside that 0-block, so y = 0^k with k >= 1 no matter how the split is made.
 

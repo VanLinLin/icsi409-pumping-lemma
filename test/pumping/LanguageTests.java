@@ -63,7 +63,7 @@ public final class LanguageTests {
         reason("012", "outside {0, 1}");                 // not over the alphabet
         reason("10", "P1 fails");                        // a 1 before a 0
         reason("0001", "#0 = 3 but #1 = 1");             // counts differ
-        reason("0011", "#0 = #1 = 2");                   // in L, reason says why
+        reason("0011", "#0 = 2, #1 = 2, so #0 = #1");    // in L, reason says why
 
         System.out.println(pass + " passed, " + fail + " failed");
         System.out.println(fail == 0 ? "OK" : "FAILED");
