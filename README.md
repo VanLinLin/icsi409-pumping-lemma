@@ -39,12 +39,16 @@ All p(p+1)/2 legal splits are always listed and checked.
 ## Tests
 
 ```
-java -cp out pumping.PumpingTests
+java -cp out pumping.PumpingTests      # all four roles: 8 tests, 402 checks
+java -cp out pumping.LanguageTests     # role 1 on its own: 26 checks
 ```
 
 8 tests (402 checks, all passing): membership, failure reasons, witness for p = 1..5, split
 enumeration and legality, pumping and the choice of j, a check that every legal split leaves L
 for p = 1..5 and j ∈ {0, 2}, and a check that j = 1 never does. No test framework is needed.
+
+`LanguageTests` covers role 1 separately: strings in and out of L, `make(n)` for n = 0..9,
+and the reason `check(s)` gives for each of the three ways a string can fail.
 
 ## Sample runs (`runs/`)
 
@@ -65,5 +69,6 @@ for p = 1..5 and j ∈ {0, 2}, and a check that j = 1 never does. No test framew
 | `src/pumping/Contradiction.java` | 4 – Contradiction & validation: checks every split, explanation, conclusion |
 | `src/pumping/Main.java` | 4 – Integration: runs the nine proof steps in order |
 | `test/pumping/PumpingTests.java` | tests for all four roles |
+| `test/pumping/LanguageTests.java` | 1 – extra tests for the language and membership |
 
 Empty strings print as `eps` (for ε) so the output is readable on consoles without UTF-8.
